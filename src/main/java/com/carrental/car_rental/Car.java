@@ -20,4 +20,8 @@ public class Car {
     public int getPricePerDay(){
         return pricePerDay;
     }
+
+    public void setPricePerDay(int pricePerDay) {
+        this.pricePerDay = pricePerDay;
+    }
 }
