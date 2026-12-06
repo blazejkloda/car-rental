@@ -21,16 +21,17 @@ public class CarController {
         cars.add(car);
         return car;
     }
+
     @PostMapping("/cars/removelast")
-    public Car removeLast () {
+    public Car removeLast() {
         if (cars.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Brak aut na liście");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brak aut na liście");
         }
         return cars.removeLast();
     }
 
     @PostMapping("/cars/{index}/price")
-    public Car changePrice (@PathVariable int index, @RequestParam int price) {
+    public Car changePrice(@PathVariable int index, @RequestParam int price) {
         if (index < 0 || index >= cars.size())
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie ma auta o takim indeksie");
         if (price < 0)
@@ -38,6 +39,22 @@ public class CarController {
         Car car = cars.get(index);
         car.setPricePerDay(price);
         return car;
+    }
+
+    @PostMapping("/cars/discount")
+    public List<Car> carsDiscount(@RequestParam int discount) {
+        if (discount < 0 || discount > 100)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nieprawidłowa zniżka");
+        if (cars.isEmpty())
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brak aut");
+
+        int oldPrice, newPrice;
+        for (int i = 0; i < cars.size(); i++) {
+            oldPrice = cars.get(i).getPricePerDay();
+            newPrice = oldPrice * (100 - discount) / 100;
+            cars.get(i).setPricePerDay(newPrice);
+        }
+        return cars;
     }
 
     @GetMapping("/cars")
@@ -52,11 +69,17 @@ public class CarController {
 
     @GetMapping("/cars/first")
     public Car getFirstCar() {
+        if (cars.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brak aut na liście");
+        }
         return cars.getFirst();
     }
 
     @GetMapping("/cars/last")
     public Car getLastCar() {
+        if (cars.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brak aut na liście");
+        }
         return cars.getLast();
     }
 
