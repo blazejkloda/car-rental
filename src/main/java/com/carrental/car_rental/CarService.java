@@ -1,6 +1,9 @@
 package com.carrental.car_rental;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -8,11 +11,18 @@ import java.util.List;
 public class CarService {
     private final CarRepository carRepository;
 
-    public CarService(CarRepository carRepository){
+    public CarService(CarRepository carRepository) {
         this.carRepository = carRepository;
     }
 
-    public List<Car> getAll (){
+    public List<Car> getAll() {
         return carRepository.findAll();
+    }
+
+    public Car getFirst() {
+        List<Car> cars = carRepository.findAll();
+        if (cars.isEmpty())
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brak aut");
+        return cars.get(0);
     }
 }

@@ -17,4 +17,9 @@ public class CarController {
     public List<Car> getCars(){
         return carService.getAll();
     }
+
+    @GetMapping("/cars/first")
+    public Car getFirst(){
+        return carService.getFirst();
+    }
 }
