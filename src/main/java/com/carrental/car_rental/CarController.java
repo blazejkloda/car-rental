@@ -14,12 +14,17 @@ public class CarController {
     }
 
     @GetMapping("/cars")
-    public List<Car> getCars(){
+    public List<Car> getCars() {
         return carService.getAll();
     }
 
     @GetMapping("/cars/first")
-    public Car getFirst(){
+    public Car getFirst() {
         return carService.getFirst();
+    }
+
+    @GetMapping("/cars/last")
+    public Car getLast() {
+        return carService.getLast();
     }
 }
