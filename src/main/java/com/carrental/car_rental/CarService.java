@@ -2,7 +2,6 @@ package com.carrental.car_rental;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
@@ -36,5 +35,12 @@ public class CarService {
     public int countCars() {
         List<Car> cars = carRepository.findAll();
         return cars.size();
+    }
+
+    public Car getCar(int index) {
+        List<Car> cars = carRepository.findAll();
+        if (index >= cars.size() || index < 0)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Nieprawidłowy index");
+        return cars.get(index);
     }
 }

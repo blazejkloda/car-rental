@@ -1,6 +1,7 @@
 package com.carrental.car_rental;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -31,5 +32,10 @@ public class CarController {
     @GetMapping("/cars/count")
     public int countCars() {
         return carService.countCars();
+    }
+
+    @GetMapping("/cars/{index}")
+    public Car getCar(@PathVariable int index) {
+        return carService.getCar(index);
     }
 }
