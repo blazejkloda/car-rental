@@ -32,4 +32,9 @@ public class CarService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brak aut");
         return cars.getLast();
     }
+
+    public int countCars() {
+        List<Car> cars = carRepository.findAll();
+        return cars.size();
+    }
 }
