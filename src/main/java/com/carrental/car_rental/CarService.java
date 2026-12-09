@@ -43,4 +43,15 @@ public class CarService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Nieprawidłowy index");
         return cars.get(index);
     }
+
+    public Car addCar(Car car) {
+        if (car.getBrand() == null || car.getBrand().isBlank())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nieprawidłowa marka");
+        if (car.getModel() == null || car.getModel().isBlank())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nieprawidłowy model");
+        if (car.getPricePerDay() <= 0)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nieprawidłowa cena");
+        carRepository.save(car);
+        return car;
+    }
 }
