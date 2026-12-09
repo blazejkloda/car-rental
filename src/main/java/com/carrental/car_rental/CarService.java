@@ -62,4 +62,16 @@ public class CarService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pusta lista");
         return carRepository.removeLast();
     }
+
+    public Car setPrice(int index, int price) {
+        List<Car> cars = carRepository.findAll();
+
+        if (index < 0 || index >= cars.size())
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Błędny index");
+        if (price <= 0)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Błędna cena");
+
+        carRepository.setPrice(index, price);
+        return cars.get(index);
+    }
 }

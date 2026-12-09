@@ -1,7 +1,6 @@
 package com.carrental.car_rental;
 
 import org.springframework.stereotype.Repository;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,5 +22,9 @@ public class CarRepository {
 
     public Car removeLast() {
         return cars.removeLast();
+    }
+
+    public void setPrice(int index, int price) {
+        cars.get(index).setPricePerDay(price);
     }
 }

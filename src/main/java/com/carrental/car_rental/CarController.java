@@ -46,4 +46,9 @@ public class CarController {
     public Car removeLast() {
         return carService.removeLast();
     }
+
+    @PostMapping("/cars/setprice/{index}")
+    public Car setPrice(@PathVariable int index, @RequestParam int price) {
+        return carService.setPrice(index,price);
+    }
 }
