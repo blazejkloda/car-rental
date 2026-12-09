@@ -41,4 +41,9 @@ public class CarController {
     public Car addCar(@RequestBody Car car) {
         return carService.addCar(car);
     }
+
+    @PostMapping("/cars/removelast")
+    public Car removeLast() {
+        return carService.removeLast();
+    }
 }

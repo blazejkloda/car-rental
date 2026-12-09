@@ -54,4 +54,12 @@ public class CarService {
         carRepository.save(car);
         return car;
     }
+
+    public Car removeLast() {
+        List<Car> cars = carRepository.findAll();
+
+        if (cars.isEmpty())
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pusta lista");
+        return carRepository.removeLast();
+    }
 }

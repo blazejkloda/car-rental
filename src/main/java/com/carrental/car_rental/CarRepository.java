@@ -20,4 +20,8 @@ public class CarRepository {
     public void save(Car car) {
         cars.add(car);
     }
+
+    public Car removeLast() {
+        return cars.removeLast();
+    }
 }
