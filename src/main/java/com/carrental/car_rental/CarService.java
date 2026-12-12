@@ -37,11 +37,9 @@ public class CarService {
         return cars.size();
     }
 
-    public Car getCar(int index) {
-        List<Car> cars = carRepository.findAll();
-        if (index >= cars.size() || index < 0)
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Nieprawidłowy index");
-        return cars.get(index);
+    public Car getCar(Long id) {
+        return carRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Brak auta o takim ID"));
     }
 
     public Car addCar(Car car) {
@@ -55,23 +53,20 @@ public class CarService {
         return car;
     }
 
-    public Car removeLast() {
-        List<Car> cars = carRepository.findAll();
-
-        if (cars.isEmpty())
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pusta lista");
-        return carRepository.removeLast();
+    public void deleteCar(Long id) {
+        if(!carRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie ma auta o takim ID");
+        }
+        carRepository.deleteById(id);
     }
 
-    public Car setPrice(int index, int price) {
-        List<Car> cars = carRepository.findAll();
-
-        if (index < 0 || index >= cars.size())
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Błędny index");
+    public Car setPrice(Long id, int price) {
         if (price <= 0)
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Błędna cena");
 
-        carRepository.setPrice(index, price);
-        return cars.get(index);
+        Car car = carRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie ma takiego auta"));
+        car.setPricePerDay(price);
+        carRepository.save(car);
+        return car;
     }
 }

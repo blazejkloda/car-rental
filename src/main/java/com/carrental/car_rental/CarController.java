@@ -32,9 +32,9 @@ public class CarController {
         return carService.countCars();
     }
 
-    @GetMapping("/cars/{index}")
-    public Car getCar(@PathVariable int index) {
-        return carService.getCar(index);
+    @GetMapping("/cars/{id}")
+    public Car getCar(@PathVariable Long id) {
+        return carService.getCar(id);
     }
 
     @PostMapping("/cars")
@@ -42,13 +42,13 @@ public class CarController {
         return carService.addCar(car);
     }
 
-    @PostMapping("/cars/removelast")
-    public Car removeLast() {
-        return carService.removeLast();
+    @DeleteMapping("/cars/{id}")
+    public void deleteCar(@PathVariable Long id) {
+        carService.deleteCar(id);
     }
 
-    @PostMapping("/cars/setprice/{index}")
-    public Car setPrice(@PathVariable int index, @RequestParam int price) {
-        return carService.setPrice(index,price);
+    @PostMapping("/cars/setprice/{id}")
+    public Car setPrice(@PathVariable Long id, @RequestParam int price) {
+        return carService.setPrice(id, price);
     }
 }
