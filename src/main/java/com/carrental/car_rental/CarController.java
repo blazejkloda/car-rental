@@ -28,7 +28,7 @@ public class CarController {
     }
 
     @GetMapping("/cars/count")
-    public int countCars() {
+    public long countCars() {
         return carService.countCars();
     }
 

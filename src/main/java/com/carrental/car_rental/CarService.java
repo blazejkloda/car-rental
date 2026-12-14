@@ -32,9 +32,8 @@ public class CarService {
         return cars.getLast();
     }
 
-    public int countCars() {
-        List<Car> cars = carRepository.findAll();
-        return cars.size();
+    public long countCars() {
+        return carRepository.count();
     }
 
     public Car getCar(Long id) {
@@ -54,7 +53,7 @@ public class CarService {
     }
 
     public void deleteCar(Long id) {
-        if(!carRepository.existsById(id)) {
+        if (!carRepository.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie ma auta o takim ID");
         }
         carRepository.deleteById(id);
@@ -64,7 +63,8 @@ public class CarService {
         if (price <= 0)
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Błędna cena");
 
-        Car car = carRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie ma takiego auta"));
+        Car car = carRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie ma takiego auta"));
         car.setPricePerDay(price);
         carRepository.save(car);
         return car;
