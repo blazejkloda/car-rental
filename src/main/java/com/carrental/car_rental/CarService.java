@@ -24,10 +24,8 @@ public class CarService {
     }
 
     public Car getLast() {
-        List<Car> cars = carRepository.findAll();
-        if (cars.isEmpty())
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Brak aut");
-        return cars.getLast();
+        return carRepository.findFirstByOrderByIdDesc()
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Brak aut na liście"));
     }
 
     public long countCars() {
