@@ -36,6 +36,10 @@ public class Car {
         return pricePerDay;
     }
 
+    public Long getId() {
+        return id;
+    }
+
     public void setPricePerDay(int pricePerDay) {
         this.pricePerDay = pricePerDay;
     }
